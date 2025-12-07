@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون نیکی به پدر و مادر</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html {
+      height: 100%;
+    }
+
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      width: 100%;
+      min-height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      font-size: 24px;
+      animation: twinkle 3s ease-in-out infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.2); }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 30px;
+      padding: 32px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      animation: slideIn 0.6s ease-out;
+      margin: 20px 0;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid #f093fb;
+      position: relative;
+    }
+
+    .header::after {
+      content: '💝';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      background: white;
+      padding: 0 12px;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .slide-indicator {
+      font-size: 20px;
+      color: #f5576c;
+      font-weight: 700;
+      display: inline-block;
+      background: rgba(245, 87, 108, 0.1);
+      padding: 8px 24px;
+      border-radius: 25px;
+      border: 2px solid rgba(245, 87, 108, 0.3);
+    }
+
+    .timer {
+      font-size: 22px;
+      color: #f093fb;
+      font-weight: 800;
+      margin-top: 12px;
+      display: inline-block;
+      background: rgba(240, 147, 251, 0.15);
+      padding: 10px 28px;
+      border-radius: 25px;
+      border: 2px solid rgba(240, 147, 251, 0.4);
+      animation: pulse-timer 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-timer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .question-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .question {
+      font-size: 26px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 28px;
+      line-height: 1.8;
+      text-align: center;
+      position: relative;
+      padding: 0 40px;
+    }
+
+    .question::before {
+      content: '💖';
+      position: absolute;
+      left: 0;
+      font-size: 32px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .question::after {
+      content: '💝';
+      position: absolute;
+      right: 0;
+      font-size: 32px;
+      animation: pulse 2s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option {
+      background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%);
+      border: 3px solid #ffc2d4;
+      border-radius: 20px;
+      padding: 20px 24px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: right;
+      font-weight: 700;
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.5s;
+    }
+
+    .option:hover::before {
+      left: 100%;
+    }
+
+    .option:hover {
+      background: linear-gradient(135deg, #ffe8f0 0%, #ffd4e5 100%);
+      transform: translateX(-8px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+      border-color: #f5576c;
+    }
+
+    .option:active {
+      transform: scale(0.97);
+    }
+
+    .option.selected {
+      background: linear-gradient(135deg, #ffd4e5 0%, #ffc2d4 100%);
+      border-color: #f5576c;
+      animation: bounce 0.5s ease;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .option.correct {
+      background: linear-gradient(135deg, #d4f4dd 0%, #b9f6ca 100%);
+      border-color: #4caf50;
+      animation: celebrate 0.6s ease;
+    }
+
+    @keyframes celebrate {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+
+    .option.wrong {
+      background: linear-gradient(135deg, #ffcdd2 0%, #ffb3ba 100%);
+      border-color: #f44336;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .option.disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .true-false-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .tf-button {
+      flex: 1;
+      max-width: 300px;
+      background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%);
+      border: 4px solid #ffc2d4;
+      border-radius: 25px;
+      padding: 36px 24px;
+      font-size: 28px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tf-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .tf-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .tf-button:hover {
+      background: linear-gradient(135deg, #ffe8f0 0%, #ffd4e5 100%);
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(245, 87, 108, 0.4);
+      border-color: #f5576c;
+    }
+
+    .tf-button:active {
+      transform: scale(0.95);
+    }
+
+    .tf-button.selected {
+      background: linear-gradient(135deg, #ffd4e5 0%, #ffc2d4 100%);
+      border-color: #f5576c;
+      animation: bounce 0.5s ease;
+    }
+
+    .tf-button.correct {
+      background: linear-gradient(135deg, #d4f4dd 0%, #b9f6ca 100%);
+      border-color: #4caf50;
+      animation: celebrate 0.6s ease;
+    }
+
+    .tf-button.wrong {
+      background: linear-gradient(135deg, #ffcdd2 0%, #ffb3ba 100%);
+      border-color: #f44336;
+      animation: shake 0.5s ease;
+    }
+
+    .drag-drop-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .words-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      min-height: 90px;
+      padding: 20px;
+      background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%);
+      border-radius: 20px;
+      border: 3px dashed #ffc2d4;
+      width: 100%;
+    }
+
+    .word-chip {
+      background: linear-gradient(135deg, #ffffff 0%, #ffe8f0 100%);
+      border: 3px solid #f093fb;
+      border-radius: 18px;
+      padding: 16px 26px;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: grab;
+      transition: all 0.3s ease;
+      user-select: none;
+      box-shadow: 0 4px 15px rgba(240, 147, 251, 0.2);
+      position: relative;
+    }
+
+    .word-chip::after {
+      content: '✨';
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 16px;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .word-chip:hover {
+      transform: translateY(-5px) rotate(-2deg);
+      box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+      border-color: #f5576c;
+    }
+
+    .word-chip:active {
+      cursor: grabbing;
+      transform: scale(1.08) rotate(5deg);
+    }
+
+    .word-chip.dragging {
+      opacity: 0.5;
+    }
+
+    .drop-zone {
+      min-height: 130px;
+      border: 4px dashed #ffc2d4;
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff5f7 100%);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      width: 100%;
+      position: relative;
+    }
+
+    .drop-zone::before {
+      content: 'کلمات را اینجا بکشید 💫';
+      position: absolute;
+      color: #ffc2d4;
+      font-size: 20px;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .drop-zone:not(:empty)::before {
+      display: none;
+    }
+
+    .drop-zone.drag-over {
+      border-color: #f5576c;
+      background: linear-gradient(135deg, #ffe8f0 0%, #ffd4e5 100%);
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px rgba(245, 87, 108, 0.3);
+    }
+
+    .drop-zone .word-chip {
+      cursor: move;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      gap: 16px;
+    }
+
+    .nav-button {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 32px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      box-shadow: 0 6px 20px rgba(245, 87, 108, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .nav-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
+    }
+
+    .nav-button:active {
+      transform: scale(0.95);
+    }
+
+    .nav-button:disabled {
+      background: linear-gradient(135deg, #ddd 0%, #ccc 100%);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .check-button {
+      background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 48px;
+      font-size: 23px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      margin: 24px auto 0;
+      display: block;
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    .check-button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+    }
+
+    .check-button:active {
+      transform: scale(0.95);
+    }
+
+    .check-button:disabled {
+      background: linear-gradient(135deg, #ddd 0%, #ccc 100%);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .feedback {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 20px;
+      display: none;
+      line-height: 1.6;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: linear-gradient(135deg, #d4f4dd 0%, #b9f6ca 100%);
+      color: #2e7d32;
+      border: 3px solid #4caf50;
+      box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+    }
+
+    .feedback.wrong {
+      background: linear-gradient(135deg, #ffcdd2 0%, #ffb3ba 100%);
+      color: #c62828;
+      border: 3px solid #f44336;
+      box-shadow: 0 8px 25px rgba(244, 67, 54, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+        justify-content: flex-start;
+      }
+
+      .quiz-card {
+        padding: 20px;
+        border-radius: 20px;
+        margin: 10px 0;
+      }
+
+      .header {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+
+      .slide-indicator {
+        font-size: 16px;
+        padding: 6px 16px;
+      }
+
+      .timer {
+        font-size: 18px;
+        padding: 8px 20px;
+        margin-top: 8px;
+      }
+
+      .question {
+        font-size: 20px;
+        padding: 0 32px;
+        margin-bottom: 20px;
+      }
+
+      .question::before,
+      .question::after {
+        font-size: 24px;
+      }
+
+      .option {
+        font-size: 18px;
+        padding: 16px 18px;
+        border-width: 2px;
+      }
+
+      .tf-button {
+        font-size: 22px;
+        padding: 24px 16px;
+        max-width: 180px;
+        border-width: 3px;
+      }
+
+      .word-chip {
+        font-size: 18px;
+        padding: 12px 18px;
+      }
+
+      .drop-zone::before {
+        font-size: 16px;
+      }
+
+      .navigation {
+        margin-top: 20px;
+        gap: 12px;
+      }
+
+      .nav-button {
+        font-size: 17px;
+        padding: 12px 24px;
+      }
+
+      .check-button {
+        font-size: 19px;
+        padding: 14px 32px;
+        margin-top: 20px;
+      }
+
+      .feedback {
+        font-size: 18px;
+        padding: 16px;
+        margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 8px;
+      }
+
+      .quiz-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .header {
+        margin-bottom: 16px;
+      }
+
+      .title {
+        font-size: 22px;
+      }
+
+      .slide-indicator {
+        font-size: 15px;
+        padding: 5px 14px;
+      }
+
+      .timer {
+        font-size: 16px;
+        padding: 7px 16px;
+      }
+
+      .question {
+        font-size: 18px;
+        padding: 0 28px;
+        margin-bottom: 16px;
+      }
+
+      .question::before,
+      .question::after {
+        font-size: 20px;
+      }
+
+      .option {
+        font-size: 17px;
+        padding: 14px 16px;
+      }
+
+      .tf-button {
+        font-size: 20px;
+        padding: 20px 12px;
+        max-width: 150px;
+      }
+
+      .word-chip {
+        font-size: 16px;
+        padding: 10px 16px;
+      }
+
+      .nav-button {
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+
+      .check-button {
+        font-size: 18px;
+        padding: 12px 28px;
+      }
+
+      .feedback {
+        font-size: 17px;
+        padding: 14px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="stars" id="stars"></div>
+  <main>
+   <div class="container">
+    <div class="quiz-card">
+     <header class="header">
+      <h1 class="title" id="quiz-title">آزمون نیکی به پدر و مادر</h1>
+      <div class="slide-indicator" id="slide-indicator">
+       سؤال ۱ از ۱۰
+      </div>
+      <div class="timer" id="timer" style="display: none;">
+       ⏱️ <span id="timer-display">00:00</span>
+      </div>
+     </header>
+     <div class="question-content" id="question-content">
+     </div>
+     <nav class="navigation"><button class="nav-button" id="prev-btn">⟨ قبلی</button> <button class="nav-button" id="next-btn">بعدی ⟩</button>
+     </nav>
+    </div>
+   </div>
+  </main>
+  <script>
+    const defaultConfig = {
+      quiz_title: "آزمون نیکی به پدر و مادر",
+      primary_color: "#f093fb",
+      secondary_color: "#f5576c",
+      surface_color: "#ffffff",
+      text_color: "#333333",
+      accent_color: "#4caf50",
+      font_family: "Noto Sans Arabic",
+      font_size: 16,
+      question_1: "چرا احترام به پدر و مادر واجب است؟",
+      question_2: "وقتی به پدر و مادر قول می‌دهیم باید چه کار کنیم؟",
+      question_3: "چگونه به پدر و مادر خود نیکی می‌کنیم؟",
+      question_4: "چرا پیامبر (ص) فرمود خداوند اویس را دوست دارد؟",
+      question_5: "کلمات را مرتب کنید تا جمله درست ساخته شود:",
+      question_6: "قول دادن به پدر و مادر مهم نیست.",
+      question_7: "کمک کردن در کارهای خانه، نیکی به پدر و مادر است.",
+      question_8: "نام پسری که در درس آمده بود و به مادرش احترام می‌گذاشت چه بود؟",
+      question_9: "نام درس چه بود؟",
+      question_10: "چه کسی فرمود «خداوند اویس را دوست دارد»؟"
+    };
+
+    let currentSlide = -1;
+    let answers = {};
+    let studentName = '';
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    const slides = [
+      {
+        type: 'multiple-choice',
+        question: 'question_1',
+        options: [
+          { text: 'الف) چون آن‌ها زحمت می‌کشند', correct: true },
+          { text: 'ب) چون باید دعوا کنیم', correct: false },
+          { text: 'ج) چون هیچ اهمیتی ندارد', correct: false },
+          { text: 'د) نمی‌دانم', correct: false }
+        ]
+      },
+      {
+        type: 'multiple-choice',
+        question: 'question_2',
+        options: [
+          { text: 'الف) فراموش کنیم', correct: false },
+          { text: 'ب) به قول خود عمل کنیم', correct: true },
+          { text: 'ج) بازی کنیم', correct: false },
+          { text: 'د) تلویزیون ببینیم', correct: false }
+        ]
+      },
+      {
+        type: 'multiple-choice',
+        question: 'question_3',
+        options: [
+          { text: 'الف) کمک در کارها', correct: true },
+          { text: 'ب) بی‌توجهی', correct: false },
+          { text: 'ج) داد زدن', correct: false },
+          { text: 'د) قهر کردن', correct: false }
+        ]
+      },
+      {
+        type: 'multiple-choice',
+        question: 'question_4',
+        options: [
+          { text: 'الف) چون پولدار بود', correct: false },
+          { text: 'ب) چون به مادرش احترام می‌گذاشت', correct: true },
+          { text: 'ج) چون سفر می‌رفت', correct: false },
+          { text: 'د) چون قوی بود', correct: false }
+        ]
+      },
+      {
+        type: 'drag-drop-sentence',
+        question: 'question_5',
+        words: ['احترام', 'به', 'پدر و مادر', 'واجب', 'است.'],
+        correctOrder: ['احترام', 'به', 'پدر و مادر', 'واجب', 'است.']
+      },
+      {
+        type: 'true-false',
+        question: 'question_6',
+        correct: false
+      },
+      {
+        type: 'true-false',
+        question: 'question_7',
+        correct: true
+      },
+      {
+        type: 'multiple-choice',
+        question: 'question_8',
+        options: [
+          { text: 'الف) عیسی', correct: false },
+          { text: 'ب) اویس', correct: true },
+          { text: 'ج) اسماعیل', correct: false }
+        ]
+      },
+      {
+        type: 'multiple-choice',
+        question: 'question_9',
+        options: [
+          { text: 'الف) بوی باران', correct: false },
+          { text: 'ب) بوی بهشت', correct: true },
+          { text: 'ج) بوی سیب', correct: false }
+        ]
+      },
+      {
+        type: 'multiple-choice',
+        question: 'question_10',
+        options: [
+          { text: 'الف) مادر اویس', correct: false },
+          { text: 'ب) مردم شهر', correct: false },
+          { text: 'ج) پیامبر (ص)', correct: true }
+        ]
+      }
+    ];
+
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      const starEmojis = ['⭐', '✨', '💫', '🌟'];
+      
+      for (let i = 0; i < 15; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+
+    function renderSlide() {
+      const content = document.getElementById('question-content');
+      const slideIndicator = document.getElementById('slide-indicator');
+      const timerElement = document.getElementById('timer');
+      
+      if (currentSlide === -1) {
+        slideIndicator.style.display = 'none';
+        timerElement.style.display = 'none';
+        
+        const html = `
+          <div style="text-align: center; padding: 40px 20px;">
+            <div style="font-size: 48px; margin-bottom: 20px; animation: bounce 1s ease infinite;">🌸</div>
+            <h2 style="font-size: 32px; font-weight: 800; color: #f5576c; margin-bottom: 20px; line-height: 1.8;">
+              آزمون درس هدیه‌های آسمانی 💝
+            </h2>
+            <div style="background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%); border: 3px solid #ffc2d4; border-radius: 20px; padding: 20px; margin-bottom: 24px;">
+              <p style="font-size: 22px; font-weight: 700; color: #f093fb; margin-bottom: 8px;">
+                آموزگار: محمودی‌فر
+              </p>
+              <p style="font-size: 22px; font-weight: 700; color: #f5576c;">
+                دبستان: بیست فروردین دخترانه
+              </p>
+            </div>
+            <h3 style="font-size: 24px; font-weight: 700; color: #333; margin-bottom: 16px; line-height: 1.6;">
+              سلام دانش‌آموز عزیز! 💕
+            </h3>
+            <p style="font-size: 20px; color: #666; margin-bottom: 32px; line-height: 1.8;">
+              لطفا نام خودت را وارد کن تا شروع کنیم! ✨
+            </p>
+            <form id="name-form" style="max-width: 400px; margin: 0 auto;">
+              <label for="student-name" style="display: block; font-size: 20px; font-weight: 700; color: #f093fb; margin-bottom: 12px; text-align: right;">
+                نام و نام خانوادگی:
+              </label>
+              <input 
+                type="text" 
+                id="student-name" 
+                required
+                placeholder="نام خود را بنویسید..."
+                style="width: 100%; padding: 16px 20px; font-size: 20px; border: 3px solid #ffc2d4; border-radius: 15px; font-family: inherit; text-align: right; background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%); font-weight: 600; transition: all 0.3s ease;"
+                onfocus="this.style.borderColor='#f5576c'; this.style.boxShadow='0 0 20px rgba(245, 87, 108, 0.3)';"
+                onblur="this.style.borderColor='#ffc2d4'; this.style.boxShadow='none';"
+              >
+              <button 
+                type="submit" 
+                style="margin-top: 24px; width: 100%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 18px; padding: 18px 32px; font-size: 24px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4); transition: all 0.3s ease;"
+                onmouseover="this.style.transform='translateY(-3px) scale(1.02)'; this.style.boxShadow='0 12px 35px rgba(245, 87, 108, 0.5)';"
+                onmouseout="this.style.transform='none'; this.style.boxShadow='0 8px 25px rgba(245, 87, 108, 0.4)';"
+              >
+                شروع آزمون! 🎀
+              </button>
+            </form>
+          </div>
+        `;
+        
+        content.innerHTML = html;
+        
+        const form = document.getElementById('name-form');
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('student-name');
+          studentName = nameInput.value.trim();
+          if (studentName) {
+            currentSlide = 0;
+            startTimer();
+            renderSlide();
+          }
+        });
+        
+        updateNavButtons();
+        return;
+      }
+
+      slideIndicator.style.display = 'inline-block';
+      timerElement.style.display = 'inline-block';
+      
+      const slide = slides[currentSlide];
+      const persianNumbers = ['۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '۱۰'];
+      slideIndicator.textContent = `سؤال ${persianNumbers[currentSlide]} از ۱۰`;
+
+      let html = '';
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+
+      if (slide.type === 'multiple-choice') {
+        const questionText = config[slide.question] || defaultConfig[slide.question];
+        html = `
+          <div class="question">${questionText}</div>
+          <div class="options" id="options-container">
+            ${slide.options.map((opt, idx) => `
+              <div class="option" data-index="${idx}">
+                ${opt.text}
+              </div>
+            `).join('')}
+          </div>
+          <div class="feedback" id="feedback"></div>
+        `;
+      } else if (slide.type === 'true-false') {
+        const questionText = config[slide.question] || defaultConfig[slide.question];
+        html = `
+          <div class="question">${questionText}</div>
+          <div class="true-false-container">
+            <div class="tf-button" data-answer="true">
+              ✓ درست
+            </div>
+            <div class="tf-button" data-answer="false">
+              ✗ نادرست
+            </div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+        `;
+      } else if (slide.type === 'drag-drop-sentence') {
+        const questionText = config[slide.question] || defaultConfig[slide.question];
+        const shuffledWords = [...slide.words].sort(() => Math.random() - 0.5);
+        html = `
+          <div class="question">${questionText}</div>
+          <div class="drag-drop-container">
+            <div class="words-container" id="words-source">
+              ${shuffledWords.map((word, idx) => `
+                <div class="word-chip" draggable="true" data-word="${word}" data-id="${idx}">
+                  ${word}
+                </div>
+              `).join('')}
+            </div>
+            <div class="drop-zone" id="drop-zone">
+            </div>
+          </div>
+          <button class="check-button" id="check-btn">بررسی پاسخ 🎀</button>
+          <div class="feedback" id="feedback"></div>
+        `;
+      }
+
+      content.innerHTML = html;
+
+      if (slide.type === 'multiple-choice') {
+        const options = document.querySelectorAll('.option');
+        options.forEach((opt, idx) => {
+          opt.addEventListener('click', () => selectOption(idx));
+        });
+      } else if (slide.type === 'true-false') {
+        const tfButtons = document.querySelectorAll('.tf-button');
+        tfButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const answer = btn.getAttribute('data-answer') === 'true';
+            selectTrueFalse(answer);
+          });
+        });
+      } else if (slide.type === 'drag-drop-sentence') {
+        setupDragDrop();
+        const checkBtn = document.getElementById('check-btn');
+        checkBtn.addEventListener('click', checkDragDrop);
+      }
+
+      updateNavButtons();
+    }
+
+    function selectOption(index) {
+      const slide = slides[currentSlide];
+      const options = document.querySelectorAll('.option');
+      
+      options.forEach(opt => {
+        opt.classList.remove('selected');
+        opt.classList.add('disabled');
+      });
+
+      options[index].classList.add('selected');
+
+      setTimeout(() => {
+        const isCorrect = slide.options[index].correct;
+        const feedback = document.getElementById('feedback');
+
+        if (isCorrect) {
+          options[index].classList.add('correct');
+          feedback.textContent = '🎉 آفرین عزیزم! پاسخت درست بود! 💖';
+          feedback.className = 'feedback show correct';
+        } else {
+          options[index].classList.add('wrong');
+          slide.options.forEach((opt, idx) => {
+            if (opt.correct) {
+              options[idx].classList.add('correct');
+            }
+          });
+          feedback.textContent = '💭 این پاسخ اشتباه بود. پاسخ صحیح را نشانت دادم! 🌸';
+          feedback.className = 'feedback show wrong';
+        }
+
+        answers[currentSlide] = isCorrect;
+      }, 300);
+    }
+
+    function selectTrueFalse(answer) {
+      const slide = slides[currentSlide];
+      const buttons = document.querySelectorAll('.tf-button');
+      
+      buttons.forEach(btn => {
+        btn.style.pointerEvents = 'none';
+      });
+
+      const selectedButton = answer ? buttons[0] : buttons[1];
+      selectedButton.classList.add('selected');
+
+      setTimeout(() => {
+        const isCorrect = answer === slide.correct;
+        const feedback = document.getElementById('feedback');
+
+        if (isCorrect) {
+          selectedButton.classList.add('correct');
+          feedback.textContent = '🎊 عالی بود! پاسخت کاملا درست بود! 💕';
+          feedback.className = 'feedback show correct';
+        } else {
+          selectedButton.classList.add('wrong');
+          const correctButton = slide.correct ? buttons[0] : buttons[1];
+          correctButton.classList.add('correct');
+          feedback.textContent = '🌸 اشتباه شد! پاسخ درست رو برات مشخص کردم! ✨';
+          feedback.className = 'feedback show wrong';
+        }
+
+        answers[currentSlide] = isCorrect;
+      }, 300);
+    }
+
+    function setupDragDrop() {
+      const words = document.querySelectorAll('.word-chip');
+      const dropZone = document.getElementById('drop-zone');
+      const wordsSource = document.getElementById('words-source');
+
+      words.forEach(word => {
+        word.addEventListener('dragstart', (e) => {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/html', e.target.outerHTML);
+          e.target.classList.add('dragging');
+          setTimeout(() => {
+            e.target.style.display = 'none';
+          }, 0);
+        });
+
+        word.addEventListener('dragend', (e) => {
+          e.target.classList.remove('dragging');
+          e.target.style.display = '';
+        });
+      });
+
+      [dropZone, wordsSource].forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          
+          const data = e.dataTransfer.getData('text/html');
+          const temp = document.createElement('div');
+          temp.innerHTML = data;
+          const newWord = temp.firstChild;
+
+          const draggingElement = document.querySelector('.word-chip[style*="display: none"]');
+          if (draggingElement) {
+            draggingElement.remove();
+          }
+
+          zone.appendChild(newWord);
+          
+          newWord.addEventListener('dragstart', (e) => {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', e.target.outerHTML);
+            e.target.classList.add('dragging');
+            setTimeout(() => {
+              e.target.style.display = 'none';
+            }, 0);
+          });
+
+          newWord.addEventListener('dragend', (e) => {
+            e.target.classList.remove('dragging');
+            e.target.style.display = '';
+          });
+        });
+      });
+    }
+
+    function checkDragDrop() {
+      const slide = slides[currentSlide];
+      const dropZone = document.getElementById('drop-zone');
+      const wordsInZone = Array.from(dropZone.querySelectorAll('.word-chip'));
+      const userOrder = wordsInZone.map(w => w.dataset.word);
+      
+      const feedback = document.getElementById('feedback');
+      const checkBtn = document.getElementById('check-btn');
+      
+      if (userOrder.length !== slide.correctOrder.length) {
+        feedback.textContent = '💫 لطفا همه کلمات رو ترتیب بده عزیزم!';
+        feedback.className = 'feedback show wrong';
+        return;
+      }
+
+      const isCorrect = JSON.stringify(userOrder) === JSON.stringify(slide.correctOrder);
+
+      if (isCorrect) {
+        feedback.textContent = '🎀 واااای چه عالی! جمله‌ات کاملا درست شد! 🌟';
+        feedback.className = 'feedback show correct';
+        wordsInZone.forEach(w => {
+          w.style.borderColor = '#4caf50';
+          w.style.background = 'linear-gradient(135deg, #d4f4dd 0%, #b9f6ca 100%)';
+        });
+      } else {
+        feedback.textContent = '🌸 ترتیب کلمات درست نیست عزیزم! دوباره امتحان کن! 💕';
+        feedback.className = 'feedback show wrong';
+      }
+
+      checkBtn.disabled = true;
+      answers[currentSlide] = isCorrect;
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide();
+      } else if (currentSlide === slides.length - 1) {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      stopTimer();
+      currentSlide = slides.length;
+      
+      const correctAnswers = Object.values(answers).filter(a => a === true).length;
+      const totalQuestions = slides.length;
+      const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+      
+      const minutes = Math.floor(timerSeconds / 60);
+      const seconds = timerSeconds % 60;
+      const timeDisplay = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      
+      const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      const persianTime = timeDisplay.split('').map(char => {
+        if (char >= '0' && char <= '9') {
+          return persianDigits[parseInt(char)];
+        }
+        return char;
+      }).join('');
+      
+      const persianCorrect = String(correctAnswers).split('').map(d => persianDigits[parseInt(d)] || d).join('');
+      const persianTotal = String(totalQuestions).split('').map(d => persianDigits[parseInt(d)] || d).join('');
+      const persianPercentage = String(percentage).split('').map(d => persianDigits[parseInt(d)] || d).join('');
+      
+      let emoji = '🎉';
+      let message = '';
+      let color = '';
+      
+      if (percentage >= 90) {
+        emoji = '🌟';
+        message = 'عالی! تو واقعا استادی! 💖';
+        color = '#4caf50';
+      } else if (percentage >= 70) {
+        emoji = '🎊';
+        message = 'آفرین! خیلی خوب بود! 💕';
+        color = '#8bc34a';
+      } else if (percentage >= 50) {
+        emoji = '🌸';
+        message = 'خوب بود! می‌تونی بهتر بشی! 💪';
+        color = '#ffc107';
+      } else {
+        emoji = '💝';
+        message = 'نگران نباش! دفعه بعد بهتر می‌شه! 🌈';
+        color = '#ff9800';
+      }
+      
+      const content = document.getElementById('question-content');
+      const slideIndicator = document.getElementById('slide-indicator');
+      const timerElement = document.getElementById('timer');
+      
+      slideIndicator.style.display = 'none';
+      timerElement.style.display = 'none';
+      
+      content.innerHTML = `
+        <div style="text-align: center; padding: 20px;">
+          <h2 style="font-size: 32px; font-weight: 800; color: ${color}; margin-bottom: 16px; line-height: 1.6;">
+            ${message}
+          </h2>
+          <div style="background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%); border: 3px solid #ffc2d4; border-radius: 20px; padding: 24px; margin: 24px 0;">
+            <p style="font-size: 24px; font-weight: 700; color: #333; margin-bottom: 12px;">
+              🌸 دانش‌آموز: <span style="color: #f5576c;">${studentName}</span>
+            </p>
+            <p style="font-size: 24px; font-weight: 700; color: #333; margin-bottom: 12px;">
+              ✅ پاسخ صحیح: <span style="color: #4caf50;">${persianCorrect}</span> از <span style="color: #f093fb;">${persianTotal}</span>
+            </p>
+            <p style="font-size: 24px; font-weight: 700; color: #333; margin-bottom: 12px;">
+              📊 امتیاز: <span style="color: ${color}; font-size: 32px;">${persianPercentage}٪</span>
+            </p>
+            <p style="font-size: 20px; font-weight: 700; color: #666; margin-top: 16px;">
+              ⏱️ زمان: ${persianTime}
+            </p>
+          </div>
+          <button 
+            id="restart-btn"
+            style="margin-top: 24px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 18px; padding: 18px 48px; font-size: 24px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4); transition: all 0.3s ease;"
+            onmouseover="this.style.transform='translateY(-3px) scale(1.05)'; this.style.boxShadow='0 12px 35px rgba(245, 87, 108, 0.5)';"
+            onmouseout="this.style.transform='none'; this.style.boxShadow='0 8px 25px rgba(245, 87, 108, 0.4)';"
+          >
+            🔄 شروع مجدد
+          </button>
+        </div>
+      `;
+      
+      const restartBtn = document.getElementById('restart-btn');
+      restartBtn.addEventListener('click', restartQuiz);
+      
+      updateNavButtons();
+    }
+
+    function restartQuiz() {
+      currentSlide = -1;
+      answers = {};
+      studentName = '';
+      timerSeconds = 0;
+      stopTimer();
+      renderSlide();
+    }
+
+    function previousSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      } else if (currentSlide === 0) {
+        currentSlide = -1;
+        stopTimer();
+        renderSlide();
+      }
+    }
+
+    function updateNavButtons() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      prevBtn.disabled = currentSlide <= 0;
+      
+      if (currentSlide === -1 || currentSlide === slides.length) {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+      } else {
+        prevBtn.style.display = 'block';
+        nextBtn.style.display = 'block';
+        
+        if (currentSlide === slides.length - 1) {
+          nextBtn.textContent = 'مشاهده نتیجه 🎉';
+          nextBtn.disabled = false;
+        } else {
+          nextBtn.textContent = 'بعدی ⟩';
+          nextBtn.disabled = false;
+        }
+      }
+    }
+
+    function startTimer() {
+      timerSeconds = 0;
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timerSeconds / 60);
+      const seconds = timerSeconds % 60;
+      const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      
+      const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      const persianDisplay = display.split('').map(char => {
+        if (char >= '0' && char <= '9') {
+          return persianDigits[parseInt(char)];
+        }
+        return char;
+      }).join('');
+      
+      document.getElementById('timer-display').textContent = persianDisplay;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    async function onConfigChange(config) {
+      const titleElement = document.getElementById('quiz-title');
+      if (titleElement) {
+        titleElement.textContent = config.quiz_title || defaultConfig.quiz_title;
+      }
+
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Tahoma, Arial, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      const background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%)`;
+      document.body.style.background = background;
+
+      const titleElements = document.querySelectorAll('.title');
+      titleElements.forEach(el => {
+        const gradient = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%)`;
+        el.style.background = gradient;
+        el.style.webkitBackgroundClip = 'text';
+        el.style.webkitTextFillColor = 'transparent';
+        el.style.backgroundClip = 'text';
+        el.style.fontSize = `${baseSize * 2}px`;
+      });
+
+      const slideIndicators = document.querySelectorAll('.slide-indicator');
+      slideIndicators.forEach(el => {
+        el.style.color = config.secondary_color || defaultConfig.secondary_color;
+        el.style.borderColor = `rgba(${hexToRgb(config.secondary_color || defaultConfig.secondary_color)}, 0.3)`;
+        el.style.background = `rgba(${hexToRgb(config.secondary_color || defaultConfig.secondary_color)}, 0.1)`;
+        el.style.fontSize = `${baseSize * 1.25}px`;
+      });
+
+      const questions = document.querySelectorAll('.question');
+      questions.forEach(el => {
+        el.style.color = config.text_color || defaultConfig.text_color;
+        el.style.fontSize = `${baseSize * 1.625}px`;
+      });
+
+      const quizCards = document.querySelectorAll('.quiz-card');
+      quizCards.forEach(el => {
+        el.style.background = `rgba(${hexToRgb(config.surface_color || defaultConfig.surface_color)}, 0.98)`;
+      });
+
+      const headers = document.querySelectorAll('.header');
+      headers.forEach(el => {
+        el.style.borderBottomColor = config.primary_color || defaultConfig.primary_color;
+      });
+
+      const navButtons = document.querySelectorAll('.nav-button');
+      navButtons.forEach(el => {
+        const gradient = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%)`;
+        el.style.background = gradient;
+        el.style.fontSize = `${baseSize * 1.25}px`;
+      });
+
+      const checkButtons = document.querySelectorAll('.check-button');
+      checkButtons.forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${config.accent_color || defaultConfig.accent_color} 0%, ${adjustColor(config.accent_color || defaultConfig.accent_color, -10)} 100%)`;
+        el.style.fontSize = `${baseSize * 1.4375}px`;
+      });
+
+      const options = document.querySelectorAll('.option');
+      options.forEach(el => {
+        el.style.fontSize = `${baseSize * 1.375}px`;
+      });
+
+      const tfButtons = document.querySelectorAll('.tf-button');
+      tfButtons.forEach(el => {
+        el.style.fontSize = `${baseSize * 1.75}px`;
+      });
+
+      const wordChips = document.querySelectorAll('.word-chip');
+      wordChips.forEach(el => {
+        el.style.fontSize = `${baseSize * 1.5}px`;
+        el.style.borderColor = config.primary_color || defaultConfig.primary_color;
+      });
+
+      const feedbacks = document.querySelectorAll('.feedback');
+      feedbacks.forEach(el => {
+        el.style.fontSize = `${baseSize * 1.5}px`;
+      });
+
+      renderSlide();
+    }
+
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : '0, 0, 0';
+    }
+
+    function adjustColor(color, amount) {
+      const num = parseInt(color.replace("#",""), 16);
+      const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+      const g = Math.max(0, Math.min(255, (num >> 8 & 0x00FF) + amount));
+      const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+      return "#" + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["question_1", config.question_1 || defaultConfig.question_1],
+          ["question_2", config.question_2 || defaultConfig.question_2],
+          ["question_3", config.question_3 || defaultConfig.question_3],
+          ["question_4", config.question_4 || defaultConfig.question_4],
+          ["question_5", config.question_5 || defaultConfig.question_5],
+          ["question_6", config.question_6 || defaultConfig.question_6],
+          ["question_7", config.question_7 || defaultConfig.question_7],
+          ["question_8", config.question_8 || defaultConfig.question_8],
+          ["question_9", config.question_9 || defaultConfig.question_9],
+          ["question_10", config.question_10 || defaultConfig.question_10]
+        ])
+      });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', previousSlide);
+    document.getElementById('next-btn').addEventListener('click', nextSlide);
+
+    createStars();
+    renderSlide();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9aa26acc249c425b',t:'MTc2NTA5MzY2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
